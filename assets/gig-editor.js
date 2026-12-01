@@ -65,3 +65,27 @@ if (list) {
   });
   window.addEventListener('beforeunload', event => { if (changed) { event.preventDefault(); event.returnValue = ''; } });
 }
+
+const campaignToggle = document.querySelector('[data-campaign-toggle]');
+const campaignSave = document.querySelector('[data-campaign-save]');
+const campaignFeedback = document.querySelector('[data-campaign-feedback]');
+if (campaignToggle && campaignSave) {
+  fetch('/api/campaign', { cache: 'no-store' }).then(async response => {
+    if (!response.ok) throw Error('Unable to load campaign setting.');
+    const data = await response.json();
+    campaignToggle.checked = data.enabled === true;
+    campaignToggle.disabled = campaignSave.disabled = false;
+  }).catch(error => { campaignFeedback.textContent = error.message; });
+  campaignSave.addEventListener('click', async () => {
+    campaignSave.disabled = campaignToggle.disabled = true;
+    campaignFeedback.textContent = 'Saving…';
+    try {
+      const response = await fetch('/api/campaign', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: campaignToggle.checked }) });
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error || 'Unable to save campaign.');
+      campaignToggle.checked = data.enabled;
+      campaignFeedback.textContent = data.enabled ? 'Campaign enabled.' : 'Campaign disabled. Fundraising promotions will no longer appear.';
+    } catch (error) { campaignFeedback.textContent = error.message; }
+    finally { campaignSave.disabled = campaignToggle.disabled = false; }
+  });
+}
