@@ -3,15 +3,15 @@
   const album = 'https://harbourtown.bandcamp.com/album/dark-outside';
   const allAlbums = 'https://harbourtown.bandcamp.com/';
   const slug = location.pathname.replace(/\/+$/, '').split('/').pop() || 'index';
-  const path = slug.replace(/\.html$/, '') + '.html';
+  const path = slug === 'home' ? 'index.html' : slug.replace(/\.html$/, '') + '.html';
   const isAppeal = path === 'help-get-dave-home.html';
   const ukDate = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const today = ['year','month','day'].map(type => ukDate.find(p => p.type === type).value).join('-');
   const gigUpcoming = today <= '2026-12-05';
   const external = 'target="_blank" rel="noopener noreferrer"';
-  const gig = gigUpcoming ? '<div class="appeal-event"><strong>The “Get Dave Home” gig</strong><p>Saturday 5 December 2026 · From 4.30pm until close<br>The Barley Mow, Southsea</p><a href="/gigs.html">See upcoming gigs →</a></div>' : '';
+  const gig = gigUpcoming ? '<div class="appeal-event"><strong>The “Get Dave Home” gig</strong><p>Saturday 5 December 2026 · From 4.30pm until close<br>The Barley Mow, Southsea<br>Free entry · Donations welcome</p><a href="/gigs.html">See upcoming gigs →</a></div>' : '';
   const links = '<div class="appeal-actions"><a class="button button-dark" href="'+donate+'" '+external+'>Donate on GoFundMe →</a><a class="button appeal-album-button" href="'+album+'" '+external+'>Buy Dark Outside →</a></div>';
-  const copy = '<p>Our friend and fellow musician Dave needs our help to get home. Please support the appeal by making a donation or buying an album.</p><p>All proceeds we receive from album sales on Bandcamp will go towards the appeal while the campaign is running. In particular, <em>Dark Outside</em> by Scarlet Town features Dave, making it an especially meaningful way to support him.</p>';
+  const copy = '<p>Our friend and fellow musician Dave Allen needs our help to return home to Portsmouth following life-changing complications after surgery. We are raising £20,000 to help fund essential adaptations to his home, so he can leave hospital and be with his family. Please support the appeal by making a donation or buying an album.</p><p>All proceeds we receive from album sales on Bandcamp will go towards the appeal while the campaign is running. In particular, <em>Dark Outside</em> by Scarlet Town features Dave on lead vocals and harmonica, making it an especially meaningful way to support him.</p>';
   const poster = gigUpcoming ? '<figure class="appeal-poster" hidden><img src="/assets/get-dave-home-poster.webp" alt="Get Dave Home fundraising gig poster: 5 December, 4.30pm until close at the Barley Mow, Southsea. Help us reach our £20,000 target." loading="lazy"></figure>' : '';
   const detail = '<p class="eyebrow">A cause close to our hearts</p><h2>Help get Dave <em>home.</em></h2>'+copy+links+'<p><a href="'+allAlbums+'" '+external+'>Explore all our albums on Bandcamp →</a></p>'+gig+poster;
   function revealPoster(root) {
