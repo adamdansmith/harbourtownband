@@ -2,7 +2,8 @@
   const donate = 'https://www.gofundme.com/f/help-get-dave-home-zmb8q';
   const album = 'https://harbourtown.bandcamp.com/album/dark-outside';
   const allAlbums = 'https://harbourtown.bandcamp.com/';
-  const path = location.pathname.split('/').pop() || 'index.html';
+  const slug = location.pathname.replace(/\/+$/, '').split('/').pop() || 'index';
+  const path = slug.replace(/\.html$/, '') + '.html';
   const isAppeal = path === 'help-get-dave-home.html';
   const ukDate = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const today = ['year','month','day'].map(type => ukDate.find(p => p.type === type).value).join('-');
@@ -11,7 +12,17 @@
   const gig = gigUpcoming ? '<div class="appeal-event"><strong>The “Get Dave Home” gig</strong><p>Saturday 5 December 2026 · From 4.30pm until close<br>The Barley Mow, Southsea</p><a href="/gigs.html">See upcoming gigs →</a></div>' : '';
   const links = '<div class="appeal-actions"><a class="button button-dark" href="'+donate+'" '+external+'>Donate on GoFundMe →</a><a class="button appeal-album-button" href="'+album+'" '+external+'>Buy Dark Outside →</a></div>';
   const copy = '<p>Our friend and fellow musician Dave needs our help to get home. Please support the appeal by making a donation or buying an album.</p><p>All proceeds we receive from album sales on Bandcamp will go towards the appeal while the campaign is running. In particular, <em>Dark Outside</em> by Scarlet Town features Dave, making it an especially meaningful way to support him.</p>';
-  const detail = '<p class="eyebrow">A cause close to our hearts</p><h2>Help get Dave <em>home.</em></h2>'+copy+links+'<p><a href="'+allAlbums+'" '+external+'>Explore all our albums on Bandcamp →</a></p>'+gig;
+  const poster = gigUpcoming ? '<figure class="appeal-poster" hidden><img src="/assets/get-dave-home-poster.webp" alt="Get Dave Home fundraising gig poster: 5 December, 4.30pm until close at the Barley Mow, Southsea. Help us reach our £20,000 target." loading="lazy"></figure>' : '';
+  const detail = '<p class="eyebrow">A cause close to our hearts</p><h2>Help get Dave <em>home.</em></h2>'+copy+links+'<p><a href="'+allAlbums+'" '+external+'>Explore all our albums on Bandcamp →</a></p>'+gig+poster;
+  function revealPoster(root) {
+    const figure = root.querySelector('.appeal-poster');
+    const img = figure?.querySelector('img');
+    if (!img) return;
+    const reveal = () => { if (img.naturalWidth) figure.hidden = false; };
+    img.loading = 'eager';
+    img.addEventListener('load', reveal, {once:true});
+    if(img.complete) reveal();
+  }
   function showPopup() {
     let seen = false;
     try { seen = sessionStorage.getItem('ht-dave-appeal-seen') === '1'; } catch {}
@@ -44,12 +55,13 @@
     }
     if(isAppeal) {
       const target=document.querySelector('[data-appeal-page]');
-      if(target) target.innerHTML=detail;
+      if(target) { target.innerHTML=detail; revealPoster(target); }
       return;
     }
     const section=document.createElement('section');
     section.className='appeal-section';
     section.innerHTML='<div class="wrap appeal-content">'+detail+'</div>';
+    revealPoster(section);
     if(path==='index.html') {
       const hero=document.querySelector('.full-hero'); if(hero) hero.after(section);
     } else if(path==='music.html') {
