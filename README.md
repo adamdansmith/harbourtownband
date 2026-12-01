@@ -35,3 +35,9 @@ Cloudflare KV is eventually consistent across locations, so a saved gig may take
 ## Content
 
 The album player uses the Harbour Town Bandcamp embed. The videos embed the three YouTube videos from the original site. All 31 photos from the original Google Site gallery are in `assets/gallery/` and displayed in `gallery.html`. The seven original member portraits are in `assets/people/` and used on the About page. The South Parade artwork comes from the band’s Bandcamp page. Add future photos to `assets/` and link them from `gallery.html` with an accurate caption and alt text.
+
+## Help Get Dave Home campaign
+
+The campaign is enabled by default when the GIGS KV binding is available. Sign in to /manage-gigs, untick “Show fundraising campaign across the website” and click “Save campaign setting” to remove all campaign promotions. This updates a separate KV key and does not change the gig list. The dedicated appeal page redirects home when disabled. The fundraising gig promotion expires automatically after 5 December 2026 (UK time).
+
+Optional poster: upload the supplied web-optimised poster as assets/get-dave-home-poster.webp. It appears on the homepage, gigs and appeal pages before the gig; if absent the image is hidden. The campaign uses sessionStorage to show the pop-up once per session.
