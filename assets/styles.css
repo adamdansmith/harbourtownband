@@ -137,7 +137,7 @@ body{background:var(--paper)}
 .gigs-content{padding:64px 0 74px;background:#eaf3f3}
 .gigs-intro{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8%;margin-bottom:36px}
 .gigs-intro .eyebrow{margin-bottom:12px;color:#11617e}
-.gigs-intro h2{font-size:clamp(2.7rem,5.4vw,5.9rem);line-height:.95;letter-spacing:-.075em;margin:0;color:#0b405a}
+.gigs-intro h2{font-size:clamp(2.7rem,5.4vw,5.4rem);line-height:.95;letter-spacing:-.075em;margin:0;color:#0b405a}
 .gigs-intro h2 em{font-style:normal;color:#137497}
 .gigs-intro>p{max-width:420px;margin:0 0 5px;color:#355669;font-size:1rem;line-height:1.65}
 .gigs-intro>p a,.no-gigs a{border-bottom:1px solid currentColor;font-weight:700}
