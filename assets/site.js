@@ -30,6 +30,8 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lo
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const safeLink = url => { try { const parsed = new URL(url); return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : null; } catch { return null; } };
 const list = document.querySelector('[data-gigs-list]');
+const gigsHeading = document.querySelector('.gigs-intro h2');
+if (gigsHeading) gigsHeading.innerHTML = upcoming.length ? 'See our<br><em>upcoming gigs.</em>' : 'More gigs<br><em>soon.</em>';
 if (list && upcoming.length) {
   list.innerHTML = upcoming.map((gig, index) => {
     const date = new Date(`${gig.date}T12:00:00Z`);
@@ -42,7 +44,6 @@ if (list && upcoming.length) {
 }
 if (list && !upcoming.length) {
   list.innerHTML = '<p class="no-gigs">New dates will appear here. Follow us on <a href="https://www.facebook.com/harbourtownband1" target="_blank" rel="noopener noreferrer">Facebook</a> for updates.</p>';
-  document.querySelector('.gigs-intro h2').innerHTML = 'More dates<br><em>soon.</em>';
 }
 const archive = document.querySelector('[data-gigs-archive]');
 if (archive) {
@@ -64,11 +65,12 @@ if (preview) {
     const [day, month] = short.split(' ');
     return `<div class="ribbon-gig"><time datetime="${gig.date}" aria-label="${formatted}">${day}<span>${month}</span></time><div><strong>${escapeHTML(gig.venue)}</strong><small>${escapeHTML(gig.place || '')}${gig.time ? `${gig.place ? ' · ' : ''}${escapeHTML(gig.time)}` : ''}</small></div></div>`;
   }).join('');
-  preview.closest('.gig-ribbon').hidden = upcoming.length === 0;
+  const ribbon = preview.closest('.gig-ribbon');
+  if (ribbon) ribbon.hidden = upcoming.length === 0;
 }
 
 };
-fetch('/api/gigs', { cache: 'no-store' })
+fetch('/api/gigs', { cache: 'no-store', headers: { Accept: 'application/json' } })
   .then(response => { if (!response.ok) throw Error('Gig storage unavailable'); return response.json(); })
   .then(data => { if (!Array.isArray(data)) throw Error('Invalid gig data'); renderGigs(data); })
   .catch(() => { renderGigs(gigs); });
