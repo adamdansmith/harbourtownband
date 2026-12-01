@@ -10,3 +10,8 @@
 .appeal-dialog a:not(.button){color:#fff}
 .appeal-donate-button{background:#008748;color:#fff}
 .appeal-donate-button:hover,.appeal-donate-button:focus-visible{background:#274a34;color:#fff}
+
+/* Poster-only campaign placement on home and gigs. */
+.appeal-poster-only{width:min(420px,calc(100% - 32px));margin:clamp(20px,3vw,36px) auto}
+.appeal-poster-only a{display:block}
+.appeal-poster-only img{display:block;width:100%;height:auto}

@@ -60,16 +60,27 @@
     }
     const section=document.createElement('section');
     section.className='appeal-section';
-    section.innerHTML='<div class="wrap appeal-content">'+detail+'</div>';
-    revealPoster(section);
-    if(path==='index.html') {
-      const hero=document.querySelector('.full-hero'); if(hero) hero.after(section);
+    if(path==='music.html') {
+      section.innerHTML='<div class="wrap appeal-content">'+detail+'</div>';
+      revealPoster(section);
+    }
+    if(path==='index.html' || path==='gigs.html') {
+      if(gigUpcoming) {
+        const figure = document.createElement('figure');
+        figure.className = 'appeal-poster appeal-poster-only';
+        figure.hidden = true;
+        figure.innerHTML = '<a href="/gigs.html#upcoming-gigs" aria-label="View upcoming gigs"><img src="/assets/get-dave-home-poster.webp" alt="Get Dave Home fundraising gig: Saturday 5 December, from 4.30pm at the Barley Mow, Southsea" loading="lazy"></a>';
+        const img = figure.querySelector('img');
+        const reveal = () => { if(img.naturalWidth) figure.hidden = false; };
+        img.loading = 'eager';
+        img.addEventListener('load', reveal, {once:true});
+        const anchor = document.querySelector(path==='index.html' ? '.full-hero' : '.gigs-intro');
+        if(anchor) { anchor.after(figure); if(img.complete) reveal(); }
+      }
     } else if(path==='music.html') {
       const hero=document.querySelector('.music-hero'); if(hero) hero.after(section);
       const scarlet=document.querySelector('.record-list a[href*="dark-outside"]');
       if(scarlet) {scarlet.classList.add('appeal-highlight'); scarlet.querySelector('span:last-child').textContent='BUY TO SUPPORT DAVE →';}
-    } else if(path==='gigs.html' && gigUpcoming) {
-      const intro=document.querySelector('.gigs-intro'); if(intro) intro.after(section);
     } else {
       const footer=document.querySelector('.site-footer');
       if(footer) {section.innerHTML='<div class="wrap appeal-mini"><strong>Help get Dave home.</strong><a href="/help-get-dave-home.html">Support the appeal →</a></div>'; footer.before(section);}
