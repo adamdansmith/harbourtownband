@@ -17,7 +17,8 @@ if (menuButton && nav) {
 }
 
 const renderGigs = entries => {
-const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+const todayParts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+const today = ['year', 'month', 'day'].map(type => todayParts.find(part => part.type === type).value).join('-');
 const validGigs = entries.filter(gig => /^\d{4}-\d{2}-\d{2}$/.test(gig.date));
 const upcoming = validGigs
   .filter(gig => !gig.archived && gig.date >= today)
@@ -57,21 +58,20 @@ if (archive) {
 }
 const preview = document.querySelector('[data-gigs-preview]');
 if (preview) {
-  preview.innerHTML = upcoming.slice(0, 2).map(gig => {
+  preview.innerHTML = upcoming.slice(0, 3).map(gig => {
     const formatted = dateFormat.format(new Date(`${gig.date}T12:00:00Z`));
     const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }).format(new Date(`${gig.date}T12:00:00Z`));
     const [day, month] = short.split(' ');
-    return `<div class="ribbon-gig"><time datetime="${gig.date}" aria-label="${formatted}">${day}<span>${month}</span></time><div><strong>${escapeHTML(gig.venue)}</strong><small>${escapeHTML(gig.place || '')}${gig.time ? ' · Around 4pm' : ''}</small></div></div>`;
-  }).join('') || '<span class="ribbon-empty">New gigs will appear here.</span>';
-  if (!upcoming.length) document.querySelector('.ribbon-heading small').textContent = 'NEW DATES SOON';
+    return `<div class="ribbon-gig"><time datetime="${gig.date}" aria-label="${formatted}">${day}<span>${month}</span></time><div><strong>${escapeHTML(gig.venue)}</strong><small>${escapeHTML(gig.place || '')}${gig.time ? `${gig.place ? ' · ' : ''}${escapeHTML(gig.time)}` : ''}</small></div></div>`;
+  }).join('');
+  preview.closest('.gig-ribbon').hidden = upcoming.length === 0;
 }
 
 };
-renderGigs(gigs);
 fetch('/api/gigs', { cache: 'no-store' })
   .then(response => { if (!response.ok) throw Error('Gig storage unavailable'); return response.json(); })
-  .then(data => { if (Array.isArray(data)) renderGigs(data); })
-  .catch(() => { /* Keep the confirmed dates bundled with the static site. */ });
+  .then(data => { if (!Array.isArray(data)) throw Error('Invalid gig data'); renderGigs(data); })
+  .catch(() => { renderGigs(gigs); });
 
 const slides = [...document.querySelectorAll('.hero-slide')];
 const hero = document.querySelector('.full-hero');
