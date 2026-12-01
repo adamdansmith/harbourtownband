@@ -290,15 +290,19 @@ body{background:var(--paper)}
 /* Upcoming gig ribbon: one row at every viewport width. */
 .gig-ribbon[hidden]{display:none!important}
 .gig-ribbon .ribbon-inner{display:flex;align-items:center;gap:16px;min-height:60px;padding-block:7px}
-.gig-ribbon .ribbon-dates{display:flex;align-items:stretch;flex:1;min-width:0;border:0;overflow-x:auto;overscroll-behavior-x:contain}
-.gig-ribbon .ribbon-gig,.gig-ribbon .ribbon-gig:nth-child(n+2){display:flex;flex:1 0 0;min-width:max-content;padding:5px 16px;gap:10px;border:0;border-right:1px solid #0d4b6655;align-items:center}
+.gig-ribbon .ribbon-dates{display:flex;align-items:stretch;flex:1;min-width:0;border:0;overflow:hidden}
+.gig-ribbon .ribbon-gig,.gig-ribbon .ribbon-gig:nth-child(n+2){display:flex;flex:1 1 0;min-width:0;padding:5px 16px;gap:10px;border:0;border-right:1px solid #0d4b6655;align-items:center}
 .gig-ribbon .ribbon-gig:first-child{padding-left:0}
 .gig-ribbon .ribbon-gig:last-child{border-right:0}
-.gig-ribbon .ribbon-gig strong{white-space:nowrap;overflow:visible;text-overflow:clip}
+.gig-ribbon .ribbon-gig time{flex:none}
+.gig-ribbon .ribbon-gig>div{min-width:0}
+.gig-ribbon .ribbon-gig strong,.gig-ribbon .ribbon-gig small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gig-ribbon .ribbon-all{flex:none}
 @media(max-width:760px){
- .gig-ribbon .ribbon-inner{min-height:48px;gap:10px;padding-block:6px}
- .gig-ribbon .ribbon-gig,.gig-ribbon .ribbon-gig:nth-child(n+2){flex:0 0 auto;gap:6px;padding:4px 12px}
+ .gig-ribbon .ribbon-inner{min-height:48px;gap:8px;padding-block:6px;width:calc(100% - 24px)}
+ .gig-ribbon .ribbon-gig,.gig-ribbon .ribbon-gig:nth-child(n+2){flex:1 1 0;min-width:0;gap:6px;padding:4px 8px}
+ .gig-ribbon .ribbon-gig:nth-child(n+3){display:none}
+ .gig-ribbon .ribbon-gig:nth-child(2){border-right:0}
  .gig-ribbon .ribbon-gig:first-child{padding-left:0}
  .gig-ribbon .ribbon-gig strong{font-size:.72rem}
  .gig-ribbon .ribbon-gig small{display:block;font-size:.59rem;margin-top:2px;white-space:nowrap}
